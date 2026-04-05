@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConcreteOS - RMC Plant Visibility & Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+    </style>
+</head>
+
+<body class="antialiased text-[#0E0E0E] bg-[#F4F5F6] selection:bg-[#195632] selection:text-white">
+
+    <!-- NAVIGATION -->
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <i data-lucide="menu" class="w-6 h-6 text-[#0E0E0E]"></i>
+            <div class="text-xl font-medium tracking-tight text-[#0E0E0E]">
+                CONCRETE<span class="text-[#6B7280]">OS</span>
+            </div>
+        </div>
+        <a href="#"
+            class="bg-[#0E0E0E] text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-black/80 transition-colors">Contact
+            Us</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="px-6 pt-10 pb-20">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center">
+            <h1 class="text-4xl md:text-5xl font-medium text-[#0E0E0E] tracking-tight mb-6 leading-[1.15]">
+                Your RMC plant is losing money.<br class="hidden md:block"> You just don’t see where.
+            </h1>
+            <p class="text-base md:text-lg text-[#6B7280] mb-8 font-normal max-w-xl">
+                Dispatch, site delivery, and payment don't fully match. So small losses happen every day without
+                clarity.
+            </p>
+            <div class="flex flex-col sm:flex-row w-full gap-3 justify-center mb-8">
+                <a href="#"
+                    class="w-full sm:w-auto bg-[#195632] text-white text-base font-medium px-8 py-3.5 rounded-lg flex items-center justify-center gap-2 hover:bg-[#154629] transition-colors shadow-sm">
+                    Start Free Trial
+                    <i data-lucide="arrow-right" class="w-5 h-5" stroke-width="1.5"></i>
+                </a>
+                <a href="#"
+                    class="w-full sm:w-auto bg-white text-[#0E0E0E] text-base font-medium px-8 py-3.5 rounded-lg border border-black/10 flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors shadow-sm">
+                    See Demo
+                    <i data-lucide="play-circle" class="w-5 h-5" stroke-width="1.5"></i>
+                </a>
+            </div>
+            <p class="text-sm text-[#6B7280] font-normal">Most plants find their first mismatch within 3 days.</p>
+        </div>
+
+        <!-- Anomaly Box -->
+        <div class="mt-12 max-w-2xl mx-auto">
+            <div class="bg-white/50 rounded-2xl p-2 shadow-sm border border-black/5">
+                <div class="bg-white rounded-xl border border-black/5 overflow-hidden shadow-lg shadow-black/5">
+                    <!-- Header -->
+                    <div class="px-6 py-4 border-b border-black/5 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-[#D64545] animate-pulse"></div>
+                            <span class="text-base font-medium text-[#0E0E0E]">Concrete Loss Detected</span>
+                        </div>
+                        <span
+                            class="text-xs text-[#6B7280] bg-[#F4F5F6] px-3 py-1.5 rounded-md border border-black/5">TM-402
+                            (Order #8920)</span>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-8 px-2">
+                            <div>
+                                <div class="text-sm text-[#6B7280] mb-1">Dispatched (Plant Silo)</div>
+                                <div class="text-2xl font-medium text-[#0E0E0E]">120.0 m³</div>
+                            </div>
+                            <div class="text-[#6B7280]/30">
+                                <i data-lucide="truck" class="w-8 h-8" stroke-width="1"></i>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm text-[#6B7280] mb-1">Received (Site Pour)</div>
+                                <div class="text-2xl font-medium text-[#D64545]">110.0 m³</div>
+                            </div>
+                        </div>
+
+                        <!-- Alert Box -->
+                        <div
+                            class="bg-[#D64545]/5 border border-[#D64545]/10 rounded-xl p-5 flex items-start gap-4 relative overflow-hidden">
+                            <div class="absolute top-0 left-0 bottom-0 w-[3px] bg-[#D64545]/40"></div>
+                            <div class="bg-[#D64545]/10 p-2 rounded-full text-[#D64545] shrink-0 mt-0.5">
+                                <i data-lucide="circle-alert" class="w-5 h-5" stroke-width="1.5"></i>
+                            </div>
+                            <div>
+                                <div class="text-base font-medium text-[#D64545] mb-1">Volume Mismatch Detected</div>
+                                <div class="text-sm text-[#0E0E0E]/80 mb-4 leading-relaxed">10.0 m³ unaccounted for
+                                    between plant dispatch and site confirmation.</div>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <span
+                                        class="text-sm bg-white border border-[#D64545]/20 text-[#D64545] px-3 py-1.5 rounded-md font-medium shadow-sm flex items-center gap-2 w-fit">
+                                        <i data-lucide="wallet" class="w-4 h-4" stroke-width="1.5"></i>
+                                        Loss: ₹45,000
+                                    </span>
+                                    <span class="text-xs text-[#6B7280] italic flex items-center">This would normally go
+                                        unnoticed.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Before/After -->
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 items-center justify-center max-w-2xl mx-auto">
+            <div
+                class="flex items-center gap-2 text-[#6B7280] bg-white border border-black/5 px-5 py-3 rounded-full shadow-sm text-sm justify-center">
+                <i data-lucide="x-circle" class="w-4 h-4 text-[#D64545]" stroke-width="1.5"></i>
+                <span class="text-[#D64545] font-medium">Before:</span> Excel + WhatsApp + Calls
+            </div>
+            <div
+                class="flex items-center gap-2 text-[#0E0E0E] bg-white border border-[#195632]/20 px-5 py-3 rounded-full shadow-sm text-sm justify-center">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#195632]" stroke-width="1.5"></i>
+                <span class="text-[#195632] font-medium">After:</span> Open once → see everything
+            </div>
+        </div>
+    </section>
+
+    <!-- THE PROBLEM SECTION -->
+    <section class="px-6 py-24 border-t border-black/5 bg-[#F9FAFB]">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Area -->
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 text-sm font-medium bg-black/5 text-[#6B7280] px-4 py-2 rounded-full mb-8">
+                        <i data-lucide="eye-off" class="w-4 h-4" stroke-width="1.5"></i>
+                        The Problem
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-[#0E0E0E] mb-6 leading-tight">
+                        You are losing money without knowing exactly where.
+                    </h2>
+                    <p class="text-base text-[#6B7280] mb-12 leading-relaxed">
+                        Your RMC work is happening in different places. Dispatch, site updates, and payments don't
+                        connect clearly. That gap is where money slowly goes.
+                    </p>
+
+                    <div class="space-y-10 mb-16 lg:mb-0">
+                        <div class="flex gap-5">
+                            <div class="mt-1 bg-[#D64545]/10 p-2.5 rounded-xl h-fit text-[#D64545] shrink-0">
+                                <i data-lucide="arrow-left-right" class="w-6 h-6" stroke-width="1.5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-medium text-[#0E0E0E] mb-2">Dispatch vs Site Difference</h3>
+                                <p class="text-base text-[#6B7280] leading-relaxed">What leaves your plant and what site
+                                    records are often not the same. Small shortages get ignored. Later, no one can trace
+                                    it properly.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="mt-1 bg-[#D64545]/10 p-2.5 rounded-xl h-fit text-[#D64545] shrink-0">
+                                <i data-lucide="receipt" class="w-6 h-6" stroke-width="1.5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-medium text-[#0E0E0E] mb-2">Payment Confusion</h3>
+                                <p class="text-base text-[#6B7280] leading-relaxed">You send bills based on dispatch.
+                                    Customer talks based on site receipt. Payments come in parts on receipt.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="mt-1 bg-[#D64545]/10 p-2.5 rounded-xl h-fit text-[#D64545] shrink-0">
+                                <i data-lucide="fuel" class="w-6 h-6" stroke-width="1.5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-medium text-[#0E0E0E] mb-2">Fuel and Vehicle Leakage</h3>
+                                <p class="text-base text-[#6B7280] leading-relaxed">Trucks run daily. Fuel is filled
+                                    regularly. But one extra trip... one higher usage...You notice late. And you cannot
+                                    prove it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chaos Visual -->
+                <div
+                    class="relative w-full rounded-2xl bg-white border border-black/5 p-6 md:p-10 flex items-center justify-center min-h-[450px] overflow-hidden shadow-sm">
+                    <div
+                        class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#000_2px,transparent_2px)] [background-size:20px_20px]">
+                    </div>
+
+                    <div class="relative w-full max-w-sm h-full flex flex-col gap-5 pt-8">
+                        <!-- Document -->
+                        <div
+                            class="bg-white p-3.5 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 flex items-center gap-3 w-64 self-start transform -rotate-2 z-10 transition-transform hover:rotate-0">
+                            <div class="bg-green-100 text-green-700 p-2 rounded-lg">
+                                <i data-lucide="file-spreadsheet" class="w-5 h-5" stroke-width="1.5"></i>
+                            </div>
+                            <span class="text-xs font-medium text-[#0E0E0E]">Asset_Registry_v4_Consolidated.xlsx</span>
+                        </div>
+
+                        <!-- Chat Message -->
+                        <div
+                            class="bg-white p-4 rounded-2xl rounded-tl-sm shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-64 self-end transform rotate-2 z-20 transition-transform hover:rotate-0">
+                            <span class="text-xs text-[#6B7280] font-medium mb-1.5 block">Harish:</span>
+                            <p class="text-sm text-[#0E0E0E] leading-relaxed">Concrete batch for site B is delayed due
+                                to pump issue.<br><br>We are working on a fix.<br><br>Any update on the backfill?</p>
+                        </div>
+
+                        <!-- Alert -->
+                        <div
+                            class="bg-white p-4 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-60 self-center absolute top-24 right-4 transform rotate-3 z-30 transition-transform hover:rotate-0">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="triangle-alert" class="w-5 h-5 text-[#D64545] mt-0.5"
+                                    stroke-width="1.5"></i>
+                                <div>
+                                    <span class="text-sm font-medium block text-[#0E0E0E] mb-1">Quality Alert</span>
+                                    <p class="text-xs text-[#6B7280] leading-relaxed">Cube strengths for Batch 243 are
+                                        below specified limit.<br><br>Verify curing logs for yesterday. Do not release
+                                        material.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sticky Note -->
+                        <div
+                            class="bg-[#FEF08A] p-4 rounded-md shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-yellow-400/30 w-36 self-start md:self-center absolute bottom-8 left-6 transform -rotate-3 z-40 transition-transform hover:rotate-0">
+                            <p class="text-xs font-medium text-black/80 leading-relaxed font-mono">Verify stock levels
+                                of fine aggregate.<br><br>Urgent for the evening shift!<br>No shortages allowed.</p>
+                        </div>
+
+                        <!-- Notification -->
+                        <div
+                            class="bg-white p-3 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-56 self-end absolute top-4 right-8 transform rotate-1 z-10 transition-transform hover:rotate-0">
+                            <p class="text-xs font-medium text-[#0E0E0E] mb-1">Purchase Order Approved for rebar supply.
+                            </p>
+                            <p class="text-xs text-[#6B7280]">12:30 PM · Awaiting delivery.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYSTEM FLOW -->
+    <section class="py-12 md:py-24 bg-white border-t border-black/5 overflow-hidden">
+        <!-- Heading -->
+        <div class="max-w-4xl mx-auto text-center mb-8 md:mb-16 px-6">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-[#111827] mb-3 md:mb-4">
+                Every rupee tracked to a real event
+            </h2>
+            <p class="text-base md:text-xl text-[#6B7280] font-normal leading-relaxed">
+                From order to payment, ConcreteOS creates an unbreakable chain of evidence for every transaction
+            </p>
+        </div>
+
+        <!-- Full-width Animation -->
+        <div class="w-full relative px-0 mb-8 md:mb-16 max-w-none flex justify-center">
+            <img 
+                src="./assets/gif/Concrete.gif" 
+                alt="System Flow Animation"
+                class="w-full h-[280px] sm:h-[350px] md:h-[500px] object-cover md:object-cover mix-blend-multiply"
+                loading="lazy"
+            />
+        </div>
+
+        <!-- DESKTOP FLOW (Hidden on Mobile) - Full Screen Width -->
+        <div class="hidden md:flex w-full xl:max-w-[1920px] mx-auto px-6 lg:px-12 items-start justify-between text-center relative mb-16 flex-nowrap">
+            <!-- Order -->
+            <div class="flex flex-col items-center w-36 bg-white z-10 shrink-0 relative pt-2">
+                <img src="./assets/images/order.png" class="h-[60px] object-contain mb-5" />
+                <p class="text-lg font-bold text-[#111827] mb-1">Order</p>
+                <p class="text-[13px] text-[#6B7280] leading-snug">Customer places<br>order</p>
+            </div>
+
+            <!-- Arrow 1 -->
+            <div class="flex-1 relative top-[36px] mx-4 shrink z-0">
+                <div class="w-full border-t-[1.5px] border-dashed border-[#A0AEC0]"></div>
+                <svg class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#A0AEC0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+
+            <!-- Dispatch -->
+            <div class="flex flex-col items-center w-36 bg-white z-10 shrink-0 relative pt-2">
+                <img src="./assets/images/dispatch.png" class="h-[60px] object-contain mb-5" />
+                <p class="text-lg font-bold text-[#111827] mb-1">Dispatch</p>
+                <p class="text-[13px] text-[#6B7280] leading-snug">Truck assigned</p>
+            </div>
+
+            <!-- Arrow 2 -->
+            <div class="flex-1 relative top-[36px] mx-4 shrink z-0">
+                <div class="w-full border-t-[1.5px] border-dashed border-[#A0AEC0]"></div>
+                <svg class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#A0AEC0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+
+            <!-- Delivery -->
+            <div class="flex flex-col items-center w-36 bg-white z-10 shrink-0 relative pt-2">
+                <img src="./assets/images/delivery.png" class="h-[60px] object-contain mb-5" />
+                <p class="text-lg font-bold text-[#111827] mb-1">Delivery</p>
+                <p class="text-[13px] text-[#6B7280] leading-snug">Proof captured</p>
+            </div>
+
+            <!-- Arrow 3 -->
+            <div class="flex-1 relative top-[36px] mx-4 shrink z-0">
+                <div class="w-full border-t-[1.5px] border-dashed border-[#A0AEC0]"></div>
+                <svg class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#A0AEC0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+
+            <!-- Payment -->
+            <div class="flex flex-col items-center w-36 bg-white z-10 shrink-0 relative pt-2">
+                <img src="./assets/images/payment.png" class="h-[60px] object-contain mb-5" />
+                <p class="text-lg font-bold text-[#111827] mb-1">Payment</p>
+                <p class="text-[13px] text-[#6B7280] leading-snug">Money Received</p>
+            </div>
+
+            <!-- Arrow 4 -->
+            <div class="flex-1 relative top-[36px] mx-4 shrink z-0">
+                <div class="w-full border-t-[1.5px] border-dashed border-[#A0AEC0]"></div>
+                <svg class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#A0AEC0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+
+            <!-- Ledger -->
+            <div class="flex flex-col items-center w-36 bg-white z-10 shrink-0 relative pt-2">
+                <img src="./assets/images/ledger.png" class="h-[60px] object-contain mb-5" />
+                <p class="text-lg font-bold text-[#111827] mb-1">Ledger</p>
+                <p class="text-[13px] text-[#6B7280] leading-snug">Auto-updated</p>
+            </div>
+        </div>
+        <!-- MOBILE FLOW: Simple Icon Matrix (Hidden on Desktop) -->
+        <div class="md:hidden flex flex-col items-center gap-y-12 w-full px-6 mt-6 mb-14">
+            <!-- Row 1 (3 items) -->
+            <div class="flex justify-between w-full max-w-[400px]">
+                <!-- Order -->
+                <div class="flex flex-col items-center w-[30%]">
+                    <div class="w-[84px] h-[84px] bg-white rounded-2xl shadow-sm border border-black/5 flex items-center justify-center mb-3 relative">
+                        <div class="absolute -top-2 -right-2 bg-[#195632] text-white text-[11px] font-bold w-[24px] h-[24px] rounded-full flex items-center justify-center shadow-sm tracking-tight border-2 border-white">1</div>
+                        <img src="./assets/images/order.png" class="h-10 object-contain drop-shadow-sm" />
+                    </div>
+                    <p class="text-[14px] font-bold text-[#111827]">Order</p>
+                </div>
+                <!-- Dispatch -->
+                <div class="flex flex-col items-center w-[30%]">
+                    <div class="w-[84px] h-[84px] bg-white rounded-2xl shadow-sm border border-black/5 flex items-center justify-center mb-3 relative">
+                        <div class="absolute -top-2 -right-2 bg-[#195632] text-white text-[11px] font-bold w-[24px] h-[24px] rounded-full flex items-center justify-center shadow-sm tracking-tight border-2 border-white">2</div>
+                        <img src="./assets/images/dispatch.png" class="h-10 object-contain drop-shadow-sm" />
+                    </div>
+                    <p class="text-[14px] font-bold text-[#111827]">Dispatch</p>
+                </div>
+                <!-- Delivery -->
+                <div class="flex flex-col items-center w-[30%]">
+                    <div class="w-[84px] h-[84px] bg-white rounded-2xl shadow-sm border border-black/5 flex items-center justify-center mb-3 relative">
+                        <div class="absolute -top-2 -right-2 bg-[#195632] text-white text-[11px] font-bold w-[24px] h-[24px] rounded-full flex items-center justify-center shadow-sm tracking-tight border-2 border-white">3</div>
+                        <img src="./assets/images/delivery.png" class="h-10 object-contain drop-shadow-sm" />
+                    </div>
+                    <p class="text-[14px] font-bold text-[#111827]">Delivery</p>
+                </div>
+            </div>
+
+            <!-- Row 2 (2 items) -->
+            <div class="flex justify-center gap-x-12 w-full max-w-[400px]">
+                <!-- Payment -->
+                <div class="flex flex-col items-center w-[30%]">
+                    <div class="w-[84px] h-[84px] bg-white rounded-2xl shadow-sm border border-black/5 flex items-center justify-center mb-3 relative">
+                        <div class="absolute -top-2 -right-2 bg-[#195632] text-white text-[11px] font-bold w-[24px] h-[24px] rounded-full flex items-center justify-center shadow-sm tracking-tight border-2 border-white">4</div>
+                        <img src="./assets/images/payment.png" class="h-10 object-contain drop-shadow-sm" />
+                    </div>
+                    <p class="text-[14px] font-bold text-[#111827]">Payment</p>
+                </div>
+                <!-- Ledger -->
+                <div class="flex flex-col items-center w-[30%]">
+                    <div class="w-[84px] h-[84px] bg-white rounded-2xl shadow-sm border border-black/5 flex items-center justify-center mb-3 relative">
+                        <div class="absolute -top-2 -right-2 bg-[#195632] text-white text-[10px] font-bold w-[24px] h-[24px] rounded-full flex items-center justify-center shadow-sm tracking-tight border-2 border-white">5</div>
+                        <img src="./assets/images/ledger.png" class="h-10 object-contain drop-shadow-sm" />
+                    </div>
+                    <p class="text-[14px] font-bold text-[#111827]">Ledger</p>
+                </div>
+            </div>
+        </div>    </section>
+
+    <!-- DASHBOARD MOCKUP -->
+    <section class="px-6 py-28 border-y border-black/5 bg-[#F9FAFB]">
+        <div class="max-w-3xl mx-auto text-center mb-14">
+            <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-[#0E0E0E] mb-4">
+                One place to clearly see your plant money.
+            </h2>
+            <p class="text-base text-[#6B7280]">
+                Compare plant dispatch and site delivery instantly. See differences as they happen, not days later.
+            </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto w-full">
+            <div class="bg-white rounded-[1.2rem] shadow-xl border border-black/5 overflow-hidden w-full lg:w-[94%] mx-auto">
+                <!-- Browser Header matched exactly to image -->
+                <div class="px-4 py-3 border-b border-black/5 flex items-center bg-white rounded-t-[1.2rem]">
+                    <div class="flex gap-2 w-1/4">
+                        <div class="w-3 h-3 rounded-full bg-[#E5E7EB]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#E5E7EB]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#E5E7EB]"></div>
+                    </div>
+                    <div class="w-2/4 flex justify-center">
+                        <div class="text-[12px] font-medium text-[#9CA3AF] flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3 h-3"></i> app.concreteos.com/reconciliation
+                        </div>
+                    </div>
+                    <div class="w-1/4"></div>
+                </div>
+
+                <!-- Content matched exactly to image -->
+                <div class="p-6 md:p-10 overflow-x-auto w-full">
+                    <div class="flex justify-between items-center mb-8 min-w-[700px]">
+                        <div>
+                            <h3 class="text-[20px] font-medium text-[#0E0E0E] mb-1">Today's Check</h3>
+                            <p class="text-[13px] text-[#6B7280]">Today, Apr 26 • 14 Active Deliveries</p>
+                        </div>
+                        <button class="bg-white border border-[#E2E8F0] text-[13px] font-bold text-[#111827] px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm hover:bg-gray-50 transition-colors">
+                            <i data-lucide="download" class="w-[18px] h-[18px]" stroke-width="2"></i> Export Report
+                        </button>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="border border-[#F1F5F9] rounded-xl overflow-hidden min-w-[700px] shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+                        <div class="grid grid-cols-[1fr,1fr,1fr,1fr,120px] gap-4 bg-[#FAFAFA] px-6 py-4 border-b border-[#F1F5F9] text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-wider">
+                            <div>MIXER / ORDER</div>
+                            <div>CLIENT / SITE</div>
+                            <div class="text-right">PLANT DISPATCH</div>
+                            <div class="text-right">SITE RECEIPT</div>
+                            <div class="text-right">STATUS</div>
+                        </div>
+
+                        <!-- Row 1: Matched -->
+                        <div class="grid grid-cols-[1fr,1fr,1fr,1fr,120px] gap-4 px-6 py-4 border-b border-[#F1F5F9] items-center text-[13px] bg-white">
+                            <div class="font-medium text-[#111827]">TM-105 <span class="text-[#9CA3AF] font-normal text-[12px] ml-1">#8919</span></div>
+                            <div class="text-[#6B7280]">Skyline Towers</div>
+                            <div class="text-right font-medium text-[#111827]">45.0 m³</div>
+                            <div class="text-right font-medium text-[#111827]">45.0 m³</div>
+                            <div class="text-right flex justify-end">
+                                <span class="inline-flex items-center gap-1.5 bg-[#ECFDF5] text-[#047857] px-2.5 py-1 rounded-md text-[11px] font-semibold border border-[#D1FAE5]">
+                                    <div class="w-1 h-1 rounded-full bg-[#059669]"></div> Matched
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Hold (Red accent styling exactly like image) -->
+                        <div class="grid grid-cols-[1fr,1fr,1fr,1fr,120px] gap-4 px-6 py-4 border-b border-[#FEE2E2] items-center text-[13px] bg-[#FEF2F2]/60 relative hover:bg-[#FEF2F2] transition-colors cursor-pointer">
+                            <!-- Left red indicator -->
+                            <div class="absolute left-0 top-0 bottom-0 w-[4px] bg-[#F87171]"></div>
+                            <div class="font-medium text-[#111827]">TM-402 <span class="text-[#9CA3AF] font-normal text-[12px] ml-1">#8920</span></div>
+                            <div class="text-[#6B7280]">Metro Phase 2</div>
+                            <div class="text-right font-medium text-[#111827]">120.0 m³</div>
+                            <div class="text-right font-medium text-[#DC2626] flex justify-end items-center gap-1.5">
+                                <i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i> 110.0 m³
+                            </div>
+                            <div class="text-right flex justify-end">
+                                <span class="inline-flex items-center gap-1.5 bg-[#FEE2E2] text-[#B91C1C] px-2.5 py-1 rounded-md text-[11px] font-semibold border border-[#FECACA]">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-[#DC2626]"></div> Payment Hold
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Pending -->
+                        <div class="grid grid-cols-[1fr,1fr,1fr,1fr,120px] gap-4 px-6 py-4 items-center text-[13px] bg-white">
+                            <div class="font-medium text-[#111827]">TM-211 <span class="text-[#9CA3AF] font-normal text-[12px] ml-1">#8921</span></div>
+                            <div class="text-[#6B7280]">Apex Mall</div>
+                            <div class="text-right font-medium text-[#111827]">60.0 m³</div>
+                            <div class="text-right text-[#9CA3AF] italic">In Transit</div>
+                            <div class="text-right flex justify-end">
+                                <span class="inline-flex items-center gap-1.5 bg-[#EFF6FF] text-[#1D4ED8] px-2.5 py-1 rounded-md text-[11px] font-semibold border border-[#DBEAFE]">
+                                    <div class="w-1 h-1 rounded-full bg-[#2563EB]"></div> Pending
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="px-6 py-24 border-t border-black/5 bg-white">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="flex flex-col text-center md:text-left">
+                <i data-lucide="eye" class="w-8 h-8 text-[#0E0E0E] mb-5 mx-auto md:mx-0" stroke-width="1.5"></i>
+                <h3 class="text-xl font-medium text-[#0E0E0E] mb-3">See it immediately</h3>
+                <p class="text-base text-[#6B7280] leading-relaxed">Check dispatch and site numbers as they happen. No
+                    need to wait till end of day to find issues.</p>
+            </div>
+            <div class="flex flex-col text-center md:text-left">
+                <i data-lucide="check" class="w-8 h-8 text-[#0E0E0E] mb-5 mx-auto md:mx-0" stroke-width="1.5"></i>
+                <h3 class="text-xl font-medium text-[#0E0E0E] mb-3">Nothing slips</h3>
+                <p class="text-base text-[#6B7280] leading-relaxed">If there is any difference in load, time, or trip,
+                    you will know quickly with automated system alerts.</p>
+            </div>
+            <div class="flex flex-col text-center md:text-left">
+                <i data-lucide="shield" class="w-8 h-8 text-[#0E0E0E] mb-5 mx-auto md:mx-0" stroke-width="1.5"></i>
+                <h3 class="text-xl font-medium text-[#0E0E0E] mb-3">No hidden changes</h3>
+                <p class="text-base text-[#6B7280] leading-relaxed">Once delivery is recorded, it stays fixed. No one
+                    can quietly change numbers later within the database.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="px-6 py-24 bg-[#F9FAFB] border-t border-black/5">
+        <div class="max-w-2xl mx-auto text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-[#0E0E0E] mb-6">
+                Transparent pricing. High ROI.
+            </h2>
+            <p class="text-base text-[#6B7280]">
+                Stop losing thousands daily. Invest in visibility.
+            </p>
+            <div
+                class="mt-8 inline-flex items-center gap-2 bg-[#D64545]/5 border border-[#D64545]/10 text-[#D64545] text-sm font-medium px-5 py-2.5 rounded-full">
+                <i data-lucide="circle-alert" class="w-4 h-4"></i>
+                Average loss without tracking: ₹20,000–₹50,000 / week
+            </div>
+
+            <!-- Segmented Toggle -->
+            <div class="mt-12 flex justify-center">
+                <div class="relative inline-flex items-center bg-[#F3F4F6] rounded-full p-1 border border-black/5">
+                    <!-- Slider Background -->
+                    <!-- Default to Annual (translating slider to right) -->
+                    <div id="billing-slider" class="absolute w-[112px] h-[36px] bg-white rounded-full shadow-sm transition-transform duration-300 ease-in-out translate-x-[112px]"></div>
+                    
+                    <button id="btn-monthly" class="relative w-28 h-9 text-[15px] font-medium text-[#6B7280] z-10 transition-colors duration-300">
+                        Monthly
+                    </button>
+                    
+                    <button id="btn-annual" class="relative w-28 h-9 text-[15px] font-medium text-[#111827] z-10 transition-colors duration-300">
+                        Annual
+                        <!-- Badge on top right -->
+                        <span class="absolute -top-3.5 -right-3 bg-[#195632] text-white text-[11px] font-bold px-2 py-[2px] rounded-full shadow-sm whitespace-nowrap">Save 20%</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Basic -->
+            <div class="bg-white rounded-2xl border border-black/10 p-8 shadow-sm hover:shadow-md transition-shadow">
+                <h3 class="text-xl font-medium text-[#0E0E0E] mb-2">Basic</h3>
+                <p class="text-base text-[#6B7280] mb-8">For single plant tracking.</p>
+                <div class="mb-2 flex items-baseline gap-1">
+                    <span class="text-4xl lg:text-5xl font-medium text-[#0E0E0E] tracking-tight" id="basic-price">₹4,199</span>
+                    <span class="text-base text-[#6B7280]">/ month</span>
+                </div>
+                <p class="text-sm font-medium text-[#D64545] mb-10" id="basic-cycle">Billed Annually</p>
+                <ul class="space-y-5 mb-10 text-base text-[#6B7280]">
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#0E0E0E]" stroke-width="1.5"></i> 1 plant, any size</li>
+                    <li class="flex items-center gap-3"><i data-lucide="x-circle" class="w-5 h-5 text-[#D64545]" stroke-width="1.5"></i> Leakage Dashboard</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#0E0E0E]" stroke-width="1.5"></i> 5 User Seats</li>
+                </ul>
+                <a href="#" class="block w-full text-center bg-white border border-black/10 text-[#0E0E0E] text-base font-medium py-3.5 rounded-lg shadow-sm hover:bg-gray-50 transition-colors">Get Started</a>
+            </div>
+
+            <!-- Standard -->
+            <div class="bg-white rounded-2xl border-2 border-[#195632] p-8 shadow-xl relative md:-translate-y-4">
+                <div id="save-badge" class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#195632] text-white text-xs font-medium px-4 py-1.5 rounded-full whitespace-nowrap transition-opacity">
+                    Most Recommended
+                </div>
+                <h3 class="text-xl font-medium text-[#0E0E0E] mb-2">Standard</h3>
+                <p class="text-base text-[#6B7280] mb-8">Full visibility and reconciliation.</p>
+                <div class="mb-2 flex items-baseline gap-1">
+                    <span class="text-4xl lg:text-5xl font-medium text-[#0E0E0E] tracking-tight" id="std-price">₹6,199</span>
+                    <span class="text-base text-[#6B7280]">/ month</span>
+                </div>
+                <p class="text-sm font-medium text-[#D64545] mb-10" id="std-cycle">Billed Annually</p>
+                <ul class="space-y-5 mb-10 text-base text-[#0E0E0E]">
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#195632]" stroke-width="1.5"></i> 1-3 plants, multi-site</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#195632]" stroke-width="1.5"></i> Leakage Dashboard</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#195632]" stroke-width="1.5"></i> Variance Alerts</li>
+                </ul>
+                <a href="#" class="block w-full text-center bg-[#195632] text-white text-base font-medium py-3.5 rounded-lg shadow-sm hover:bg-[#154629] transition-colors">Start Free Trial</a>
+            </div>
+
+            <!-- Advanced -->
+            <div class="bg-white rounded-2xl border border-black/10 p-8 shadow-sm hover:shadow-md transition-shadow">
+                <h3 class="text-xl font-medium text-[#0E0E0E] mb-2">Advanced</h3>
+                <p class="text-base text-[#6B7280] mb-8">For multi-plant operations.</p>
+                <div class="mb-8">
+                    <span class="text-4xl lg:text-5xl font-medium text-[#0E0E0E] tracking-tight">Custom</span>
+                </div>
+                <p class="text-sm text-[#0E0E0E] font-medium mb-5">*All Features in Standard plus:</p>
+                <ul class="space-y-5 mb-10 text-base text-[#6B7280]">
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#0E0E0E]"
+                            stroke-width="1.5"></i> Multi-plant + custom needs</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#0E0E0E]"
+                            stroke-width="1.5"></i> Tally customization + ERP Integration</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#0E0E0E]"
+                            stroke-width="1.5"></i> Dedicated Whatsapp support</li>
+                </ul>
+                <a href="#"
+                    class="block w-full text-center bg-white border border-black/10 text-[#0E0E0E] text-base font-medium py-3.5 rounded-lg shadow-sm hover:bg-gray-50 transition-colors">Contact
+                    Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="px-6 py-32 bg-white text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-medium tracking-tight text-[#0E0E0E] mb-6 leading-[1.1]">
+                Small losses are happening every day.
+            </h2>
+            <p class="text-lg text-[#6B7280] mb-12 max-w-md mx-auto">
+                Now you can see what is really happening in your RMC plant.
+            </p>
+            <a href="#"
+                class="inline-flex items-center justify-center gap-2 w-full max-w-[280px] bg-[#195632] text-white text-base font-medium px-6 py-4 rounded-lg shadow-sm hover:bg-[#154629] transition-colors">
+                Start Your Free Trial
+                <i data-lucide="arrow-right" class="w-5 h-5" stroke-width="1.5"></i>
+            </a>
+            <p class="text-sm text-[#6B7280] mt-8">No credit card required. Setup in 24 hours.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 bg-[#F9FAFB] border-t border-black/5 text-center">
+        <div class="container mx-auto px-6">
+            <div class="text-xl font-medium tracking-tight text-[#0E0E0E] mb-6">
+                CONCRETE<span class="text-[#6B7280]">OS</span>
+            </div>
+            <p class="text-sm text-[#6B7280]">© 2026 ConcreteOS. All rights reserved. RMC visibility software.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Pricing Segmented Toggle Logic
+        const btnMonthly = document.getElementById('btn-monthly');
+        const btnAnnual = document.getElementById('btn-annual');
+        const slider = document.getElementById('billing-slider');
+        const basicPrice = document.getElementById('basic-price');
+        const stdPrice = document.getElementById('std-price');
+        const basicCycle = document.getElementById('basic-cycle');
+        const stdCycle = document.getElementById('std-cycle');
+
+        let isMonthly = false;
+
+        function updatePricingUI() {
+            if (isMonthly) {
+                // Monthly state: slider on left
+                slider.classList.remove('translate-x-[112px]');
+                slider.classList.add('translate-x-0');
+                
+                btnMonthly.classList.replace('text-[#6B7280]', 'text-[#111827]');
+                btnAnnual.classList.replace('text-[#111827]', 'text-[#6B7280]');
+                
+                basicPrice.innerText = '₹4,999';
+                stdPrice.innerText = '₹7,499';
+                basicCycle.innerHTML = '<span class="text-[#6B7280]">Billed Monthly</span>';
+                stdCycle.innerHTML = '<span class="text-[#6B7280]">Billed Monthly</span>';
+            } else {
+                // Annual state: slider on right
+                slider.classList.remove('translate-x-0');
+                slider.classList.add('translate-x-[112px]');
+                
+                btnAnnual.classList.replace('text-[#6B7280]', 'text-[#111827]');
+                btnMonthly.classList.replace('text-[#111827]', 'text-[#6B7280]');
+                
+                basicPrice.innerText = '₹4,199';
+                stdPrice.innerText = '₹6,199';
+                basicCycle.innerHTML = 'Billed Annually';
+                stdCycle.innerHTML = 'Billed Annually';
+            }
+        }
+
+        btnMonthly.addEventListener('click', () => {
+            if (!isMonthly) {
+                isMonthly = true;
+                updatePricingUI();
+            }
+        });
+
+        btnAnnual.addEventListener('click', () => {
+            if (isMonthly) {
+                isMonthly = false;
+                updatePricingUI();
+            }
+        });
+    </script>
+</body>
+
+</html>

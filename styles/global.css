@@ -1,0 +1,10 @@
+/* global.css */
+/* 
+ * Optional later - using Tailwind for most styling. 
+ * Add any custom font imports, custom animations, or overrides here.
+ */
+
+/* Example: smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
