@@ -193,52 +193,47 @@
                         class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#000_2px,transparent_2px)] [background-size:20px_20px]">
                     </div>
 
-                    <div class="relative w-full max-w-sm h-full flex flex-col gap-5 pt-8">
+                    <div class="relative w-full max-w-sm h-full flex flex-col gap-4 pt-4 md:pt-8 mx-auto">
                         <!-- Document -->
                         <div
-                            class="bg-white p-3.5 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 flex items-center gap-3 w-64 self-start transform -rotate-2 z-10 transition-transform hover:rotate-0">
-                            <div class="bg-green-100 text-green-700 p-2 rounded-lg">
-                                <i data-lucide="file-spreadsheet" class="w-5 h-5" stroke-width="1.5"></i>
+                            class="bg-white p-3 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 flex items-center gap-3 w-52 md:w-64 self-start transform -rotate-2 z-10 transition-transform hover:rotate-0">
+                            <div class="bg-green-100 text-green-700 p-2 rounded-lg shrink-0">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4 md:w-5 md:h-5" stroke-width="1.5"></i>
                             </div>
-                            <span class="text-xs font-medium text-[#0E0E0E]">Asset_Registry_v4_Consolidated.xlsx</span>
+                            <span class="text-[10px] md:text-xs font-medium text-[#0E0E0E] truncate">Asset_Registry_v4_Consolidated.xlsx</span>
                         </div>
-
+ 
                         <!-- Chat Message -->
                         <div
-                            class="bg-white p-4 rounded-2xl rounded-tl-sm shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-64 self-end transform rotate-2 z-20 transition-transform hover:rotate-0">
-                            <span class="text-xs text-[#6B7280] font-medium mb-1.5 block">Harish:</span>
-                            <p class="text-sm text-[#0E0E0E] leading-relaxed">Concrete batch for site B is delayed due
-                                to pump issue.<br><br>We are working on a fix.<br><br>Any update on the backfill?</p>
+                            class="bg-white p-3 md:p-4 rounded-2xl rounded-tl-sm shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-52 md:w-64 self-end transform rotate-2 z-20 transition-transform hover:rotate-0 relative -top-4 md:top-0">
+                            <span class="text-[10px] md:text-xs text-[#6B7280] font-medium mb-1 block">Harish:</span>
+                            <p class="text-[12px] md:text-sm text-[#0E0E0E] leading-relaxed">Batch for site B is delayed due to pump issue. Working on a fix.</p>
                         </div>
-
+ 
                         <!-- Alert -->
                         <div
-                            class="bg-white p-4 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-60 self-center absolute top-24 right-4 transform rotate-3 z-30 transition-transform hover:rotate-0">
+                            class="bg-white p-3 md:p-4 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-52 md:w-60 absolute top-32 md:top-24 right-0 md:right-4 transform rotate-3 z-30 transition-transform hover:rotate-0">
                             <div class="flex items-start gap-3">
-                                <i data-lucide="triangle-alert" class="w-5 h-5 text-[#D64545] mt-0.5"
+                                <i data-lucide="triangle-alert" class="w-4 h-4 md:w-5 md:h-5 text-[#D64545] mt-0.5 shrink-0"
                                     stroke-width="1.5"></i>
                                 <div>
-                                    <span class="text-sm font-medium block text-[#0E0E0E] mb-1">Quality Alert</span>
-                                    <p class="text-xs text-[#6B7280] leading-relaxed">Cube strengths for Batch 243 are
-                                        below specified limit.<br><br>Verify curing logs for yesterday. Do not release
-                                        material.</p>
+                                    <span class="text-[12px] md:text-sm font-medium block text-[#0E0E0E] mb-1">Quality Alert</span>
+                                    <p class="text-[10px] md:text-xs text-[#6B7280] leading-relaxed line-clamp-3">Cube strengths for Batch 243 are below limit. Verify curing logs.</p>
                                 </div>
                             </div>
                         </div>
-
+ 
                         <!-- Sticky Note -->
                         <div
-                            class="bg-[#FEF08A] p-4 rounded-md shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-yellow-400/30 w-36 self-start md:self-center absolute bottom-8 left-6 transform -rotate-3 z-40 transition-transform hover:rotate-0">
-                            <p class="text-xs font-medium text-black/80 leading-relaxed font-mono">Verify stock levels
-                                of fine aggregate.<br><br>Urgent for the evening shift!<br>No shortages allowed.</p>
+                            class="bg-[#FEF08A] p-3 md:p-4 rounded-md shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-yellow-400/30 w-32 md:w-36 absolute bottom-12 md:bottom-8 left-0 md:left-6 transform -rotate-3 z-40 transition-transform hover:rotate-0">
+                            <p class="text-[10px] md:text-xs font-medium text-black/80 leading-relaxed font-mono">Verify stock levels. Urgent for shift!</p>
                         </div>
-
+ 
                         <!-- Notification -->
                         <div
-                            class="bg-white p-3 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-56 self-end absolute top-4 right-8 transform rotate-1 z-10 transition-transform hover:rotate-0">
-                            <p class="text-xs font-medium text-[#0E0E0E] mb-1">Purchase Order Approved for rebar supply.
-                            </p>
-                            <p class="text-xs text-[#6B7280]">12:30 PM · Awaiting delivery.</p>
+                            class="bg-white p-3 rounded-xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] border border-black/5 w-48 md:w-56 absolute top-4 right-0 md:right-8 transform rotate-1 z-10 transition-transform hover:rotate-0">
+                            <p class="text-[10px] md:text-xs font-medium text-[#0E0E0E] mb-1">PO Approved for rebar supply.</p>
+                            <p class="text-[10px] text-[#6B7280]">12:30 PM</p>
                         </div>
                     </div>
                 </div>
